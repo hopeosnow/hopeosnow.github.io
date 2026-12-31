@@ -111,7 +111,7 @@ header.scrolled {
   max-width: 1200px;
   margin: 0 auto;
   padding: 2rem;
-  padding-top: 100px;
+  padding-top: 120px;
 }
 
 /* 导航链接 */
@@ -341,12 +341,12 @@ nav a:hover::after {
 
 /* 博客列表 */
 .blog-list {
-  margin: 3rem 0;
+  /* 间距由内联样式控制，与首页 latest-posts 保持一致 */
 }
 
 .post-item {
   margin-bottom: 2rem;
-  padding: 1.5rem;
+  /* padding 由玻璃面板容器提供 */
 }
 
 .post-item h2 {
@@ -788,4 +788,91 @@ footer {
   .ny-sparkles span { opacity: 0.6; }
   .chunlian { opacity: 0.94; }
   .hero h1::after { width: 180px; }
+}
+
+/* 文章页面样式 */
+.post {
+  max-width: 800px;
+  margin: 0 auto;
+  padding-top: 3rem;
+  padding-bottom: 3rem;
+  position: relative;
+}
+
+.post-header {
+  text-align: center;
+  margin-bottom: 2rem;
+}
+
+.post-title {
+  font-size: 2.5rem;
+  color: var(--primary-color);
+  margin-bottom: 1rem;
+}
+
+.post-header .post-meta {
+  color: #8899aa;
+  font-size: 1rem;
+}
+
+.post-content {
+  padding: 2.5rem;
+  line-height: 1.8;
+}
+
+.post-content h1,
+.post-content h2,
+.post-content h3 {
+  color: var(--primary-color);
+  margin-top: 2rem;
+  margin-bottom: 1rem;
+}
+
+.post-content h1 {
+  font-size: 2rem;
+}
+
+.post-content h2 {
+  font-size: 1.6rem;
+}
+
+.post-content h3 {
+  font-size: 1.3rem;
+}
+
+.post-content p {
+  margin-bottom: 1.2rem;
+  color: var(--text-color);
+}
+
+.post-content ul,
+.post-content ol {
+  margin-bottom: 1.2rem;
+  padding-left: 2rem;
+}
+
+.post-content li {
+  margin-bottom: 0.5rem;
+}
+
+.post-content strong {
+  color: var(--primary-color);
+}
+
+.post-footer {
+  text-align: center;
+  margin-top: 2rem;
+  padding-top: 2rem;
+}
+
+.back-link {
+  display: inline-block;
+  text-decoration: none;
+}
+
+
+
+/* 博客列表页 hero 区域 - 增加顶部间距避免被导航栏遮挡 */
+.page-hero {
+  padding-top: 6rem !important;
 }
