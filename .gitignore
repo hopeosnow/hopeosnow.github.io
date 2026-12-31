@@ -1,0 +1,11 @@
+# 构建产物
+_site/
+.jekyll-cache/
+.jekyll-metadata
+
+# 本地密钥（切勿提交）
+id_ed25519
+id_ed25519.pub
+
+# 系统文件
+.DS_Store
