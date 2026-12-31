@@ -1,21 +1,26 @@
 ---
 layout: default
 title: 首页
-description: Hydronos - 清爽简洁的博客风格官网
+description: Hydronos · 记录想法、分享故事
 ---
 
 <section class="newyear-banner" aria-label="Hydronos 2027 羊年新春祝福">
-  <div class="ny-lanterns" aria-hidden="true">
-    <span class="lantern l1">🏮</span>
-    <span class="lantern l2">🏮</span>
-    <span class="lantern l3">🏮</span>
-    <span class="lantern l4">🏮</span>
-    <span class="lantern l5">🏮</span>
+  <div class="ny-fireworks" aria-hidden="true">
+    <span></span><span></span><span></span>
+  </div>
+  <div class="ny-hangers" aria-hidden="true">
+    <div class="hanger h-left"><i class="string"></i><span class="lantern-big">🏮</span></div>
+    <div class="hanger h-right"><i class="string"></i><span class="lantern-big">🏮</span></div>
   </div>
   <div class="ny-sparkles" aria-hidden="true">
     <span></span><span></span><span></span><span></span><span></span>
     <span></span><span></span><span></span><span></span><span></span>
   </div>
+  <span class="corner tl" aria-hidden="true"></span>
+  <span class="corner tr" aria-hidden="true"></span>
+  <span class="corner bl" aria-hidden="true"></span>
+  <span class="corner br" aria-hidden="true"></span>
+  <div class="ny-seal" aria-hidden="true">福</div>
 
   <p class="ny-year">2027 · 丁未羊年</p>
   <h1 class="ny-greeting">Hydronos 祝大家<span class="gold">新年快乐</span></h1>
@@ -23,39 +28,22 @@ description: Hydronos - 清爽简洁的博客风格官网
   <div class="ny-goat" aria-hidden="true">🐑</div>
 </section>
 
-<section class="hero">
-  <h1>欢迎来到 Hydronos</h1>
-  <p>一个清爽简洁、充满现代感的博客平台</p>
-  <div class="hero-buttons">
-    <a href="{{ '/blog/' | relative_url }}" class="btn btn-primary">开始阅读</a>
-    <a href="{{ '/about/' | relative_url }}" class="btn btn-secondary">了解更多</a>
-  </div>
-</section>
+<div class="hero-wrap">
+  <aside class="chunlian chunlian-left" aria-hidden="true"><span>羊年大吉</span></aside>
+  <aside class="chunlian chunlian-right" aria-hidden="true"><span>万事顺遂</span></aside>
 
-<section class="features">
-  <div class="card-grid">
-    <div class="card glass-panel">
-      <div class="card-icon">🌊</div>
-      <h3>清新设计</h3>
-      <p>浅蓝色主题搭配毛玻璃效果，带来视觉上的舒适体验</p>
+  <section class="hero">
+    <h1>欢迎来到 Hydronos</h1>
+    <p>记录想法、分享故事的角落 · 2027 羊年新岁</p>
+    <div class="hero-buttons">
+      <a href="{{ '/blog/' | relative_url }}" class="btn btn-primary">开始阅读</a>
+      <a href="{{ '/about/' | relative_url }}" class="btn btn-secondary">了解更多</a>
     </div>
-    
-    <div class="card glass-panel">
-      <div class="card-icon">⚡</div>
-      <h3>流畅动画</h3>
-      <p>丝滑的过渡动画，让每一个交互都充满活力</p>
-    </div>
-    
-    <div class="card glass-panel">
-      <div class="card-icon">📱</div>
-      <h3>响应式布局</h3>
-      <p>完美适配各种设备，随时随地畅享阅读</p>
-    </div>
-  </div>
-</section>
+  </section>
+</div>
 
-<section class="latest-posts" style="margin-top: 4rem;">
-  <h2 style="text-align: center; color: var(--primary-color); margin-bottom: 2rem;">最新文章</h2>
+<section class="latest-posts" style="margin-top: 3rem;">
+  <h2 class="section-title">最新文章</h2>
   <div class="glass-panel" style="padding: 2rem;">
     {% for post in site.posts limit:3 %}
     <article class="post-item">
