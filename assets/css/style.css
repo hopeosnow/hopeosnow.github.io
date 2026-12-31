@@ -95,12 +95,13 @@ header {
   left: 0;
   right: 0;
   z-index: 1000;
-  background: rgba(255, 255, 255, 0.85);
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
+  /* 接近不透明，避免页面滚动时大标题透过顶栏 */
+  background: rgba(255, 255, 255, 0.975);
+  backdrop-filter: blur(18px) saturate(150%);
+  -webkit-backdrop-filter: blur(18px) saturate(150%);
   border-bottom: 1px solid rgba(74, 144, 226, 0.2);
   padding: 1rem 0;
-  transition: all 0.3s ease;
+  transition: background-color 0.3s ease, box-shadow 0.3s ease;
 }
 
 header.scrolled {
@@ -876,3 +877,19 @@ footer {
 }
 
 /* 顶栏改为 sticky 后占据文档流高度，页面无需再额外补偿顶部间距 */
+
+/* 不支持 backdrop-filter 的浏览器：顶栏用实色兜底，防止滚动内容透出 */
+@supports not ((-webkit-backdrop-filter: blur(1px)) or (backdrop-filter: blur(1px))) {
+  header {
+    background: #FDFEFF;
+  }
+}
+
+/* Firefox：sticky + backdrop-filter 在部分版本下背景合成异常，直接实色更稳 */
+@supports (-moz-appearance: none) {
+  header {
+    background: #FDFEFF;
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+  }
+}
