@@ -88,24 +88,25 @@ body {
   transform: translateY(-3px);
 }
 
-/* 导航栏 */
+/* 导航栏：悬浮式透明毛玻璃圆角条，随页面滚动，不会盖住正文 */
 header {
-  position: sticky;
-  top: 0;
-  left: 0;
-  right: 0;
+  position: relative;
   z-index: 1000;
-  /* 接近不透明，避免页面滚动时大标题透过顶栏 */
-  background: rgba(255, 255, 255, 0.975);
-  backdrop-filter: blur(18px) saturate(150%);
-  -webkit-backdrop-filter: blur(18px) saturate(150%);
-  border-bottom: 1px solid rgba(74, 144, 226, 0.2);
-  padding: 1rem 0;
+  width: calc(100% - 3rem);
+  max-width: 1160px;
+  margin: 14px auto 24px;
+  padding: 0.45rem 0.75rem;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.45);
+  backdrop-filter: blur(20px) saturate(170%);
+  -webkit-backdrop-filter: blur(20px) saturate(170%);
+  border: 1px solid rgba(255, 255, 255, 0.65);
+  box-shadow: 0 10px 30px rgba(74, 144, 226, 0.12);
   transition: background-color 0.3s ease, box-shadow 0.3s ease;
 }
 
 header.scrolled {
-  box-shadow: var(--shadow-light);
+  box-shadow: 0 12px 36px rgba(74, 144, 226, 0.18);
 }
 
 .container {
@@ -123,6 +124,7 @@ nav ul {
 }
 
 nav a {
+  display: inline-block;
   text-decoration: none;
   color: var(--text-color);
   font-weight: 500;
@@ -339,9 +341,58 @@ nav a:hover::after {
   vertical-align: 0.12em;
 }
 
+/* 子页面标题：紧贴正文上方，不再用大块 hero 撑开距离 */
+.page-head {
+  text-align: center;
+  padding: 0.75rem 1rem 1rem;
+}
+
+.page-head h1 {
+  font-size: clamp(2rem, 4.2vw, 2.8rem);
+  color: var(--primary-color);
+  margin-bottom: 0.5rem;
+  animation: fadeInUp 0.6s ease-out both;
+}
+
+.page-head h1::after {
+  content: '';
+  display: block;
+  width: 0;
+  height: 3px;
+  margin: 0.8rem auto 0;
+  border-radius: 2px;
+  background: linear-gradient(90deg, transparent, var(--festive-red), var(--festive-gold), var(--festive-red), transparent);
+  box-shadow: 0 0 12px rgba(232, 184, 75, 0.45);
+  animation: lineGrow 0.9s 0.3s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.page-head p {
+  color: #5a6f80;
+  font-size: 1rem;
+  letter-spacing: 0.04em;
+  animation: fadeInUp 0.6s ease-out 0.1s both;
+}
+
 /* 博客列表 */
 .blog-list {
-  /* 间距由内联样式控制，与首页 latest-posts 保持一致 */
+  margin: 0 0 2rem;
+  padding: 0.5rem 2rem 1rem;
+  animation: fadeInUp 0.6s ease-out 0.15s both;
+}
+
+/* 整块列表不跟随毛玻璃面板上浮 */
+.blog-list:hover {
+  transform: none;
+  box-shadow: var(--shadow-light);
+}
+
+.blog-list .post-item {
+  margin-bottom: 1.5rem;
+}
+
+.blog-list .post-item + .post-item {
+  border-top: 1px solid rgba(74, 144, 226, 0.14);
+  padding-top: 1.5rem;
 }
 
 .post-item {
@@ -404,15 +455,22 @@ footer p {
     font-size: 2.5rem;
   }
 
+  header {
+    width: calc(100% - 1.5rem);
+    margin: 8px auto 18px;
+    padding: 0.35rem 0.5rem;
+    border-radius: 22px;
+  }
+
   /* 窄屏保持横排，避免导航竖排把顶栏撑高、压住页面标题 */
   nav ul {
     flex-wrap: wrap;
-    gap: 0.4rem 1rem;
+    gap: 0.25rem 0.4rem;
   }
 
   nav a {
-    padding: 0.45rem 0.8rem;
-    font-size: 0.95rem;
+    padding: 0.4rem 0.55rem;
+    font-size: 0.92rem;
   }
 }
 
@@ -468,22 +526,6 @@ input:focus, textarea:focus {
   --festive-red-light: #E8394F;
   --festive-gold: #E8B84B;
   --festive-gold-light: #FFE2A0;
-}
-
-/* 顶部一条极细的红金年味饰线 */
-header {
-  border-bottom: 1px solid rgba(200, 16, 46, 0.22);
-}
-
-header::after {
-  content: '';
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: -1px;
-  height: 2px;
-  background: linear-gradient(90deg, transparent, var(--festive-red) 20%, var(--festive-gold) 50%, var(--festive-red) 80%, transparent);
-  opacity: 0.45;
 }
 
 /* ---------- 新春横幅 ---------- */
@@ -876,20 +918,4 @@ footer {
   text-decoration: none;
 }
 
-/* 顶栏改为 sticky 后占据文档流高度，页面无需再额外补偿顶部间距 */
-
-/* 不支持 backdrop-filter 的浏览器：顶栏用实色兜底，防止滚动内容透出 */
-@supports not ((-webkit-backdrop-filter: blur(1px)) or (backdrop-filter: blur(1px))) {
-  header {
-    background: #FDFEFF;
-  }
-}
-
-/* Firefox：sticky + backdrop-filter 在部分版本下背景合成异常，直接实色更稳 */
-@supports (-moz-appearance: none) {
-  header {
-    background: #FDFEFF;
-    backdrop-filter: none;
-    -webkit-backdrop-filter: none;
-  }
-}
+/* 顶栏为悬浮圆角条并随页面滚动，正文不会从其下方穿过 */
